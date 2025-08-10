@@ -1,6 +1,8 @@
 # src/apptracker/tracker.py
 from __future__ import annotations
-import time, threading, ctypes
+import time
+import threading
+import ctypes
 from datetime import datetime
 from typing import Optional, Tuple
 import psutil
@@ -77,7 +79,8 @@ def _is_fullscreen(hwnd: wintypes.HWND) -> bool:
     # 모니터 사각형
     MONITOR_DEFAULTTONEAREST = 2
     hmon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST)
-    mi = MONITORINFO(); mi.cbSize = ctypes.sizeof(MONITORINFO)
+    mi = MONITORINFO()
+    mi.cbSize = ctypes.sizeof(MONITORINFO)
     if not GetMonitorInfoW(hmon, ctypes.byref(mi)):
         return False
     mw = mi.rcMonitor.right - mi.rcMonitor.left
@@ -155,13 +158,16 @@ def run_tracker(interval: float = 1.0, idle_threshold: int = 60, seconds: Option
     print(f"[tracker] start interval={interval}s, idle>{idle_threshold}s, mode={idle_mode}")
     t.start()
     if seconds and seconds > 0:
-        stop.wait(seconds); stop.set()
+        stop.wait(seconds)
+        stop.set()
     else:
         try:
             while t.is_alive():
                 t.join(timeout=0.3)
         except KeyboardInterrupt:
-            print("\n[tracker] stop requested."); stop.set(); t.join()
+            print("\n[tracker] stop requested.")
+            stop.set()
+            t.join()
     print("[tracker] done.")
 
 def start_tracker_thread(interval: float = 1.0, idle_threshold: int = 60, idle_mode: str = "smart") -> tuple[threading.Thread, threading.Event]:

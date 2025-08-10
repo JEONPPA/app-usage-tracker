@@ -1,5 +1,6 @@
 from __future__ import annotations
-import click, csv
+import click
+import csv
 from src.apptracker.tracker import print_foreground_apps, run_tracker
 from src.apptracker.db import ensure_db, summarize_by_date, summarize_range
 from src.apptracker.utils import (
@@ -56,7 +57,8 @@ def summarize(period: str, date: str, ignore: str, only: str, top: int) -> None:
     if top > 0:
         rows = rows[:top]
     if not rows:
-        click.echo("데이터가 없습니다."); return
+        click.echo("데이터가 없습니다.") 
+        return
     click.echo(f"== {title} 앱별 사용시간 ==")
     for name, sec in rows:
         click.echo(f"{name:30} {format_seconds(sec)}")
